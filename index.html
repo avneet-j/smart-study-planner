@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyFlow — Smart Study Planner</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body class="light">
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">◈</span>
+        <span class="logo-text">StudyFlow</span>
+      </div>
+      <div class="header-actions">
+        <div class="pomodoro-widget" id="pomodoroWidget">
+          <button class="pomo-toggle-btn" id="pomoToggle" title="Pomodoro Timer">🍅</button>
+          <div class="pomo-panel" id="pomoPanel">
+            <div class="pomo-display" id="pomoDisplay">25:00</div>
+            <div class="pomo-controls">
+              <button id="pomoStart">Start</button>
+              <button id="pomoReset">Reset</button>
+            </div>
+            <div class="pomo-label" id="pomoLabel">Focus Session</div>
+          </div>
+        </div>
+        <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">
+          <span class="theme-icon">☽</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+
+    <section class="progress-section card" id="progressSection">
+      <h2 class="section-title">Today's Overview</h2>
+      <div class="stats-row">
+        <div class="stat-box">
+          <span class="stat-num" id="statTotal">0</span>
+          <span class="stat-label">Total Tasks</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num" id="statDone">0</span>
+          <span class="stat-label">Completed</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num" id="statPct">0%</span>
+          <span class="stat-label">Progress</span>
+        </div>
+      </div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="progressFill" style="width:0%"></div>
+      </div>
+    </section>
+
+    <section class="form-section card">
+      <h2 class="section-title">Add New Task</h2>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="subjectInput">Subject</label>
+          <input type="text" id="subjectInput" placeholder="e.g. Mathematics" />
+        </div>
+        <div class="form-group">
+          <label for="taskInput">Task Description</label>
+          <input type="text" id="taskInput" placeholder="e.g. Chapter 5 — Integration" />
+        </div>
+        <div class="form-group">
+          <label for="diffSelect">Difficulty</label>
+          <select id="diffSelect">
+            <option value="Easy">Easy</option>
+            <option value="Medium" selected>Medium</option>
+            <option value="Hard">Hard</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="examDate">Exam Date</label>
+          <input type="date" id="examDate" />
+        </div>
+      </div>
+      <button class="btn btn-primary" id="addTaskBtn">+ Add Task</button>
+    </section>
+
+    <div class="plan-btn-wrap">
+      <button class="btn btn-plan" id="generatePlanBtn">
+        <span>⚡</span> Generate Today's Plan
+      </button>
+    </div>
+
+    <section class="plan-section card hidden" id="planSection">
+      <h2 class="section-title">📋 Today's Plan <span class="plan-badge">Top Priorities</span></h2>
+      <div class="plan-cards" id="planCards"></div>
+    </section>
+
+    <section class="tasks-section card">
+      <div class="tasks-header">
+        <h2 class="section-title">All Tasks</h2>
+        <div class="filter-row">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="pending">Pending</button>
+          <button class="filter-btn" data-filter="completed">Completed</button>
+        </div>
+      </div>
+      <div class="task-list" id="taskList">
+        <div class="empty-state" id="emptyState">
+          <div class="empty-icon">📚</div>
+          <p>No tasks yet. Add your first study task above!</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
